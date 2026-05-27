@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://dxaqnmaauruf3"]
+
+[ext_resource type="PackedScene" uid="uid://dyponl5bf016p" path="res://Scenes/player.tscn" id="1_8gbba"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_go701"]
+
+[sub_resource type="Sky" id="Sky_5a7ea"]
+sky_material = SubResource("ProceduralSkyMaterial_go701")
+
+[sub_resource type="Environment" id="Environment_go701"]
+background_mode = 1
+background_canvas_max_layer = 21
+sky = SubResource("Sky_5a7ea")
+ambient_light_source = 3
+tonemap_mode = 2
+ssao_enabled = true
+glow_enabled = true
+
+[node name="World" type="Node3D" unique_id=164951649]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1168239583]
+environment = SubResource("Environment_go701")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=61420405]
+transform = Transform3D(-0.8660255, -0.43301284, 0.25000003, -0.27234888, 0.82783955, 0.49041623, -0.4193164, 0.3566257, -0.83486056, 8.276335, 18.971012, -23.007286)
+shadow_enabled = true
+
+[node name="Player" parent="." unique_id=1880805852 instance=ExtResource("1_8gbba")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.848728, 0)
+collision_layer = 3
+collision_mask = 3
+
+[node name="Camera3D" type="Camera3D" parent="Player" unique_id=1949021545]
+transform = Transform3D(0.7071068, -0.3535534, 0.61237246, 0, 0.8660254, 0.50000006, -0.7071068, -0.3535534, 0.61237246, 68.245186, 53.697075, 69.39774)
+keep_aspect = 0
+projection = 1
+size = 50.0

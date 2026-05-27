@@ -2,4 +2,4 @@
 
 [ext_resource type="PackedScene" uid="uid://dbbjmspuq71jb" path="res://Assets/glb/GrassBlock.glb" id="1_xl6oo"]
 
-[node name="GrassBlock" unique_id=18692991 instance=ExtResource("1_xl6oo")]
+[node name="GrassBlock" unique_id=1157805710 instance=ExtResource("1_xl6oo")]

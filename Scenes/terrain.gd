@@ -1,25 +1,71 @@
-extends Node3D
+# tool is used to see code-made changes in the editor
+@tool
+extends MeshInstance3D
 
+# Declare variables
+var mesh_data :Array = []
+var vertex :PackedVector3Array
+var index :PackedInt32Array
+var normal :PackedVector3Array
 
-@onready var m: MeshInstance3D = $MeshInstance3D
 
 func _ready() -> void:
-	var vertices = PackedVector3Array()
-	vertices.push_back(Vector3(0, 1, 0))
-	vertices.push_back(Vector3(1, 0, 0))
-	vertices.push_back(Vector3(0, 0, 1))
-
-	# Initialize the ArrayMesh.
-	var arr_mesh = ArrayMesh.new()
-	var arrays = []
-	arrays.resize(Mesh.ARRAY_MAX)
-	arrays[Mesh.ARRAY_VERTEX] = vertices
-
-	# Create the Mesh.
-	arr_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-	m.mesh = arr_mesh
+	mesh_data.resize(ArrayMesh.ARRAY_MAX)
+	
+	generate_mesh()
+	
+	render_mesh()
 
 
+func generate_mesh() -> void:
+	
+	vertex = PackedVector3Array(
+		[
+			Vector3(0, 0, 0),
+			Vector3(1, 0, 0),
+			Vector3(1, 1, 0),
+			Vector3(0, 1, 0),
+			Vector3(0, 0, 1),
+			Vector3(1, 0, 1),
+			Vector3(1, 1, 1),
+			Vector3(0, 1, 1),
+		]
+	)
+	
+	index = PackedInt32Array(
+		[
+			1, 2, 0,
+			2, 3, 0,
+			2, 1, 5,
+			5, 6, 2,
+			6, 5, 4,
+			4, 7, 6,
+			7, 4, 0,
+			0, 3, 7,
+			7, 3, 2,
+			2, 6, 7, 
+		]
+	)
+	
+	normal = PackedVector3Array(
+		[
+			Vector3.FORWARD,
+			Vector3.FORWARD,
+			Vector3.FORWARD,
+			Vector3.FORWARD,
+			Vector3.FORWARD,
+			Vector3.FORWARD,
+			Vector3.FORWARD,
+			Vector3.FORWARD,
+		]
+	)
 
-func _process(_delta: float) -> void:
-	pass
+
+func render_mesh() -> void:
+	mesh_data[ArrayMesh.ARRAY_VERTEX] = vertex
+	mesh_data[ArrayMesh.ARRAY_INDEX] = index 
+	mesh_data[ArrayMesh.ARRAY_NORMAL] = normal
+	
+	
+	mesh = ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, mesh_data)
